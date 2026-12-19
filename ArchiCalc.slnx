@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ArchiCalc.Core/ArchiCalc.Core.csproj" />
+    <Project Path="src/ArchiCalc/ArchiCalc.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ArchiCalc.Core.Tests/ArchiCalc.Core.Tests.csproj" />
+  </Folder>
+</Solution>
