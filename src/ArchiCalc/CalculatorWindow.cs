@@ -29,6 +29,7 @@ internal sealed partial class CalculatorWindow : Window
     private readonly TextBlock metricUnit = ToolWindows.Heading("");
     private readonly TextBlock feet = ToolWindows.Heading("");
     private readonly TextBlock footMark = ToolWindows.Heading("'");
+    private readonly TextBlock footDash = ToolWindows.Heading("-");
     private readonly StackPanel linearValue = new() { Orientation = Orientation.Horizontal, Spacing = WorkspaceSpacing.Micro };
     private readonly TextBlock wholeInches = ToolWindows.Heading("");
     private readonly TextBlock numerator = ToolWindows.Heading("");
@@ -82,7 +83,7 @@ internal sealed partial class CalculatorWindow : Window
         Grid.SetRow(divider, 1);
         results.Children.Add(divider);
         var resultSize = (double)CarbonDesktop.Resources["EstiCalculatorResultSize"];
-        foreach (var text in new[] { metric, imperial, feet, footMark, wholeInches, metricUnit, imperialUnit, inchUnit, numerator, denominator })
+        foreach (var text in new[] { metric, imperial, feet, footMark, footDash, wholeInches, metricUnit, imperialUnit, inchUnit, numerator, denominator })
         {
             text.FontFamily = ToolWindows.Font;
             text.FontWeight = Microsoft.UI.Text.FontWeights.Normal;
@@ -106,6 +107,7 @@ internal sealed partial class CalculatorWindow : Window
         fraction.VerticalAlignment = VerticalAlignment.Center;
         linearValue.Children.Add(feet);
         linearValue.Children.Add(footMark);
+        linearValue.Children.Add(footDash);
         linearValue.Children.Add(wholeInches);
         linearValue.Children.Add(fraction);
         linearValue.Children.Add(inchUnit);

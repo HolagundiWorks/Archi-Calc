@@ -49,7 +49,6 @@ public sealed class CalculationAuditTests
     [Theory]
     [InlineData("10'6\"", "3.2004")]
     [InlineData("10' 6\"", "3.2004")]
-    [InlineData("10'-6\"", "3.2004")]
     [InlineData("6\"", "0.1524")]
     [InlineData("2.5'", "0.762")]
     [InlineData("3 + 1'", "3.3048")]
@@ -63,6 +62,26 @@ public sealed class CalculationAuditTests
     public void FeetWithoutAClosingInchMarkReadAsFeetAndInches(string expression, string metres) =>
         Assert.Equal(decimal.Parse(metres, System.Globalization.CultureInfo.InvariantCulture),
             ArchitectCalculator.Measure(expression).Metres);
+
+    [Theory]
+    [InlineData("10′−2″", "2.9972")]
+    [InlineData("10' − 2\"", "2.9972")]
+    [InlineData("5′−2′", "0.9144")]
+    [InlineData("5' − 2'", "0.9144")]
+    [InlineData("5' - 2'", "0.9144")]
+    [InlineData("10'6\" − 2'", "2.5908")]
+    [InlineData("10'-6\"", "2.8956")]
+    public void MinusBetweenFeetValuesSubtracts(string expression, string metres) =>
+        Assert.Equal(decimal.Parse(metres, System.Globalization.CultureInfo.InvariantCulture),
+            ArchitectCalculator.Measure(expression).Metres);
+
+    [Theory]
+    [InlineData("10'-6\"", "10′ − 6″")]
+    [InlineData("10′−2″", "10′ − 2″")]
+    [InlineData("5' - 2'", "5′ − 2′")]
+    [InlineData("12-2", "12 − 2")]
+    public void PrettyShowsEveryBinaryMinusAsSubtraction(string expression, string shown) =>
+        Assert.Equal(shown, ArchitectCalculator.Pretty(expression));
 
     [Fact]
     public void UppercaseAndSpacedSeparatorsAgree()
@@ -83,9 +102,9 @@ public sealed class CalculationAuditTests
         Assert.Equal(expected, ArchitectCalculator.Number((decimal)value));
 
     [Theory]
-    [InlineData("11.999", "12' 0\"")]
-    [InlineData("0.5", "0' 6\"")]
-    [InlineData("0.0052", "0' 1/16\"")]
+    [InlineData("11.999", "12'-0\"")]
+    [InlineData("0.5", "0'-6\"")]
+    [InlineData("0.0052", "0'-1/16\"")]
     public void FeetAndInchesRoundToSixteenths(string feet, string expected) =>
         Assert.Equal(expected, ArchitectCalculator.FeetAndInches(decimal.Parse(feet, System.Globalization.CultureInfo.InvariantCulture)));
 }

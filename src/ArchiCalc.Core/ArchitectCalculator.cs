@@ -86,7 +86,7 @@ public static partial class ArchitectCalculator
         }
 
         var sign = decimalFeet < 0 && (feet != 0 || steps != 0) ? "-" : "";
-        return FormattableString.Invariant($"{sign}{feet:#,##0}' {inches}\"");
+        return FormattableString.Invariant($"{sign}{feet:#,##0}'-{inches}\"");
     }
 
     /// <summary>Shows an expression with × − ÷ and spacing, as typed dimensions read on site.</summary>
@@ -95,7 +95,7 @@ public static partial class ArchitectCalculator
         var text = Normalize(expression);
         text = Regex.Replace(text, @"[xX*]", " × ");
         text = text.Replace("/", " ÷ ").Replace("+", " + ");
-        text = Regex.Replace(text, @"(?<=[\d)'""])-", " − ");
+        text = Regex.Replace(text, @"(?<=[\d)'""]\s*)-", " − ");
         return Regex.Replace(text.Replace("'", "′").Replace("\"", "″"), @"\s+", " ").Trim();
     }
 
@@ -151,7 +151,8 @@ public static partial class ArchitectCalculator
         return Arithmetic.Evaluate(text.Trim().Length == 0 ? "0" : text);
     }
 
-    [GeneratedRegex(@"(\d+(?:\.\d+)?)'\s*(?:-?\s*(\d+(?:\.\d+)?)""?)?")]
+    // No hyphen between feet and inches on input: it always subtracts. Only output is written as 10'-6".
+    [GeneratedRegex(@"(\d+(?:\.\d+)?)'\s*(?:(\d+(?:\.\d+)?)""?)?")]
     private static partial Regex FeetAndInches();
 
     [GeneratedRegex(@"(\d+(?:\.\d+)?)""")]
