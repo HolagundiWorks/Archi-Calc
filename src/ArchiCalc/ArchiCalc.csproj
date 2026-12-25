@@ -15,12 +15,9 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" />
     <ProjectReference Include="../ArchiCalc.Core/ArchiCalc.Core.csproj" />
-    <Content Include="Fonts/IBMPlexSans-SemiBold.ttf" Link="Assets/IBMPlexSans-SemiBold.ttf" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="Fonts/IBMPlexSans-Regular.ttf" Link="Assets/IBMPlexSans-Regular.ttf" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="Fonts/IBMPlexSans-Light.ttf" Link="Assets/IBMPlexSans-Light.ttf" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="Fonts/IBMPlexSans-ExtraLightItalic.ttf" Link="Assets/IBMPlexSans-ExtraLightItalic.ttf" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="Fonts/IBMPlexSansCondensed-Regular.ttf" Link="Assets/IBMPlexSansCondensed-Regular.ttf" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="Fonts/OFL.txt" Link="IBM-Plex-OFL.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Fonts/NotoSans-SemiBold.ttf" Link="Assets/NotoSans-SemiBold.ttf" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Fonts/NotoSans-Regular.ttf" Link="Assets/NotoSans-Regular.ttf" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Fonts/OFL.txt" Link="Noto-Sans-OFL.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <!-- Unpackaged Windows App SDK publish can omit the application's compiled XAML and PRI. -->
   <Target Name="PublishArchiCalcXamlResources" BeforeTargets="ComputeResolvedFilesToPublishList">

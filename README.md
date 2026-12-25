@@ -4,7 +4,7 @@ A small, offline Windows calculator for architects, built with WinUI 3 and the I
 Type dimensions separated by `x` or `×`, using `'` for feet and `"` for inches. One factor is a length, two an area,
 three or more a volume. Every result shows in metres and feet. Enter calculates, Esc clears, clicking a result copies it.
 
-Archi Calc was split out of [ESTI](https://github.com/HolagundiWorks/Esti-Desktop).
+Archi Calc was split out of [ARTO](https://github.com/HolagundiWorks/Esti-Desktop) and follows its design: one light theme and Noto Sans.
 
 ## Build
 
@@ -28,7 +28,7 @@ The installer is per-user (no administrator rights) and installs to `%LOCALAPPDA
 ## Layout
 
 - `src/ArchiCalc.Core` — parsing and unit conversion, no UI dependencies.
-- `src/ArchiCalc` — WinUI 3 app (Carbon theme, IBM Plex fonts).
+- `src/ArchiCalc` — WinUI 3 app (light Carbon theme, Noto Sans).
 - `tests/ArchiCalc.Core.Tests` — xunit tests.
 - `packaging` — NSIS script and build script.
 

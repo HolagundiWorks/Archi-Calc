@@ -2,5 +2,5 @@ Archi Calc
 Copyright 2026 HolagundiWorks
 
 Licensed under the Apache License, Version 2.0. See LICENSE.
-Bundles IBM Plex fonts under the SIL Open Font License 1.1 (src/ArchiCalc/Fonts/OFL.txt).
+Bundles Noto Sans fonts (Copyright 2022 The Noto Project Authors) under the SIL Open Font License 1.1 (src/ArchiCalc/Fonts/OFL.txt).
 Uses the Windows App SDK and WinUI 3 (Microsoft, MIT).

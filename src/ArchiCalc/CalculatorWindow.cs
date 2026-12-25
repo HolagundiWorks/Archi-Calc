@@ -9,7 +9,7 @@ using Windows.ApplicationModel.DataTransfer;
 namespace ArchiCalc;
 
 /// <summary>
-/// The ARCHICAL architect calculator for the keyboard: type dimensions separated by x or ×, using ' for feet
+/// The Archi Calc architect calculator for the keyboard: type dimensions separated by x or ×, using ' for feet
 /// and " for inches. One factor is a running length, two an area, three or more a volume, and every result
 /// shows in metres and feet. Enter calculates, Esc clears, and clicking a result copies it.
 /// </summary>
@@ -48,11 +48,8 @@ internal sealed partial class CalculatorWindow : Window
     public CalculatorWindow()
     {
         ToolWindows.StyleControl(input);
-        var light = (FontFamily)CarbonDesktop.Resources["EstiLightFont"];
-        input.FontFamily = light;
-        input.FontWeight = Microsoft.UI.Text.FontWeights.Light;
         input.FontSize = (double)CarbonDesktop.Resources["EstiLabelSize"];
-        foreach (var themeKey in new[] { "Light", "Default", "HighContrast" })
+        foreach (var themeKey in new[] { "Light", "HighContrast" })
         {
             var palette = (ResourceDictionary)CarbonDesktop.ThemeDictionaries[themeKey];
             input.Resources.ThemeDictionaries[themeKey] = new ResourceDictionary
@@ -65,9 +62,6 @@ internal sealed partial class CalculatorWindow : Window
         AutomationProperties.SetHelpText(input, $"Type dimensions separated by x, {exampleText}. Enter calculates, Escape clears.");
 
         var example = ToolWindows.Caption(exampleText);
-        example.FontFamily = (FontFamily)CarbonDesktop.Resources["EstiExtraLightItalicFont"];
-        example.FontWeight = Microsoft.UI.Text.FontWeights.ExtraLight;
-        example.FontStyle = Windows.UI.Text.FontStyle.Italic;
         example.FontSize = input.FontSize;
         example.Margin = new Thickness(input.Padding.Left, 0, input.Padding.Right, 0);
         example.VerticalAlignment = VerticalAlignment.Center;
@@ -181,7 +175,7 @@ internal sealed partial class CalculatorWindow : Window
         Grid.SetRow(inputHost, 1);
         layout.Children.Add(inputHost);
         ToolWindows.Prepare(this, WithBottomPane(layout), "Archi Calc · Architect Calculator", CalculatorWidth, CalculatorHeight,
-            ElementTheme.Default, showPin: true, stripTitle: "Archi Calc");
+            showPin: true, stripTitle: "Archi Calc");
         if (AppWindow.Presenter is Microsoft.UI.Windowing.OverlappedPresenter presenter)
             presenter.IsResizable = false;
 
